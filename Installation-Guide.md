@@ -73,6 +73,11 @@ cp .env.example .env.production
 ```
 And fill out the credentials
 
+### Install deps
+```sh
+yarn install
+```
+
 ### Build the website
 ```sh
 yarn build
