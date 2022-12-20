@@ -1,67 +1,140 @@
-# Welcome to the bliss wiki!
+# Installing
 
-So maybe you are asking: What is Bliss thing anyways?
-
-Bliss is a file uploader service that aims to be easy to use and setup. It's designed for hosts that need a way to manage users.
-
-- You can make it run in public or private mode with an invitation-only system (or you can just disable the registration system completely).
-- Out of the box support for ShareX with blazing fast upload speed.
-- Web uploader with support for multiple files.
-- Control panel for admins to manage user.
-
-## Installation Guide
-
-### Docker
+This guide assumes you have a domain name and a server and have basic knowledge of how to use linux.
 
 <details>
-<summary>Expand for Docker/Docker Compose installation steps</summary>
-<br>
-1. Have docker and docker-compose installed (if you don't know what docker is <a href="https://docs.docker.com/">click here</a>).
-<br>
-2. Clone this repo <code>git clone -b dev --recursive https://github.com/renzynx/bliss.git && cd bliss</code>
-<br>
-3. Run <code>cp .env.example .env</code> and fill out the credentials.
-<br>
-4. Run the command that corresponds to your OS:
-<br>
-<ul>
-    <li>
-        Linux: <code>./scripts/docker-linux.sh</code>
-    </li>
-    <li>
-        Window: <code>./scripts/docker-window.ps1</code>
-    </li>
-    <li>
-        These scripts are identical using the equivalent commands in each OS.
-    </li>
-</ul>
-</details>
+<summary>Expand for docker installation steps</summary>
 
-### Manual
+## Requirements
+
+- `docker` and `docker compose` installed
+
+Copy and paste the following into your terminal:
+
+```bash
+git clone https://github.com/renzynx/bliss.git
+
+cd bliss
+
+cp docker-compose.example.yml docker-compose.yml
+```
+
+Fill in the `docker-compose.yml` environment with the appropriate values.
+
+```bash
+docker compose up -d
+```
+
+To get the initial root account, run the following command:
+
+```bash
+docker exec api cat /app/initial_root_password.txt
+```
+
+Now you can login with the root account with owner permissions.
+
+### Updating
+
+To update the application, run the following command:
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+</details>
 
 <details>
 <summary>Expand for manual installation steps</summary>
-<br>
-1. You need to have NodeJS 16 or higher installed.
-<br>
-2. Clone this repo <code>git clone -b dev --recursive https://github.com/renzynx/bliss.git && cd bliss</code>.
-<br>
-3. Run <code>yarn install</code> or <code>npm install</code>.
-<br>
-4. Run <code>cp .env.example .env</code> and fill out the credentials.
-<br>
-5. Run <code>yarn build:all</code> or <code>npm run build:all</code>.
-<br>
-6. Migrate the database with <code>yarn prisma migrate deploy</code> or <code>yarn prisma db push</code> if you having some problem.
-<br>
-7. Run <code>yarn start:all</code> or <code>npm run start:all</code> to start Bliss.
+
+## Requirements
+
+- `node` version 16.16.0 or higher
+- `pm2` globally installed
+- `yarn` globally installed
+- `caddy` installed
+
+### Backend Installation
+
+Copy and paste the following into your terminal:
+
+```bash
+git clone https://github.com/renzynx/bliss.git
+
+cd bliss/api
+
+cp .env.example .env
+```
+
+Fill in the `.env` file with the appropriate values.
+
+```bash
+yarn install
+
+yarn prisma migrate deploy
+
+yarn build
+
+pm2 start "yarn start:prod" --name "bliss-api"
+```
+
+### Frontend Installation
+
+Copy and paste the following into your terminal:
+
+```bash
+cd ../web
+
+cp .env.example .env
+```
+
+Fill in the `.env` file with the appropriate values.
+
+```bash
+yarn install
+
+yarn build
+
+pm2 start "yarn start" --name "bliss-web"
+```
+
+### Updating
+
+To update the application, run the following command:
+
+```bash
+git pull
+```
+
+Then go through the installation steps again.
+
 </details>
 
-## Nginx SSL Setup
+<br>
 
-[Click Here](docs/nginx.md)
+### Domain name and SSL configuration
 
-## Contact
+If you don't have caddy installed already
+[Click Here](https://caddyserver.com/docs/install)
 
-Have a weird issue that you can't fix?
-DM renzynx#7626 on Discord
+Copy and paste the following into your terminal:
+
+You need to replace the placeholder with your actual domain name and port.
+
+```bash
+sudo caddy reverse-proxy --from https://yourdomain.com --to localhost:frontend-port
+sudo caddy reverse-proxy --from https://api.yourdomain.com --to localhost:backend-port
+```
+
+Caddy will automatically generate a certificate for you.
+
+<br>
+
+### Screenshots
+
+<p align="center">
+  <img src="https://cdn.amog-us.club/brave_0yeRi3yz70.png" alt="image" border="0">
+  <img src="https://cdn.amog-us.club/brave_PXux828NtJ.png" alt="image" border="0">
+  <img src="https://cdn.amog-us.club/brave_fcyvLlO3eQ.png" alt="image" border="0">
+  <img src="https://cdn.amog-us.club/brave_bvZwFE2XPr.png" alt="image" border="0">
+  <img src="https://cdn.amog-us.club/brave_F2n7sQsia2.png" alt="image" border="0">
+</p>
