@@ -109,7 +109,7 @@ Then go through the installation steps again.
 
 <br>
 
-### Domain name and SSL configuration
+# Domain name and SSL configuration
 
 If you don't have caddy installed already
 [Click Here](https://caddyserver.com/docs/install)
