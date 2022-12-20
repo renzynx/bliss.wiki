@@ -127,7 +127,7 @@ Caddy will automatically generate a certificate for you.
 
 <br>
 
-### Screenshots
+## Screenshots
 
 <p align="center">
   <img src="https://cdn.amog-us.club/brave_0yeRi3yz70.png" alt="image" border="0">
