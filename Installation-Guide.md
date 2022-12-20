@@ -1,11 +1,9 @@
-# Installing
-
 This guide assumes you have a domain name and a server and have basic knowledge of how to use linux.
 
 <details>
 <summary>Expand for docker installation steps</summary>
 
-## Requirements
+## Requirements for docker installation
 
 - `docker` and `docker compose` installed
 
@@ -46,7 +44,7 @@ docker compose pull && docker compose up -d
 <details>
 <summary>Expand for manual installation steps</summary>
 
-## Requirements
+## Requirements for manual installation
 
 - `node` version 16.16.0 or higher
 - `pm2` globally installed
